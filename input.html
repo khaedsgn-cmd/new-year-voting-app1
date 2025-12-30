@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Итоги года от крыс</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Официальная библиотека Telegram Web App -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    
+    <!-- Дополнительный скрипт для проверки и отладки -->
+    <script>
+        // Проверка загрузки Telegram Web App
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Telegram Web App loaded:', window.Telegram !== undefined);
+            
+            if (window.Telegram && window.Telegram.WebApp) {
+                console.log('Telegram Web App version:', Telegram.WebApp.version);
+                console.log('Platform:', Telegram.WebApp.platform);
+                console.log('Color scheme:', Telegram.WebApp.colorScheme);
+            } else {
+                console.warn('Telegram Web App не загружен. Приложение работает в демо-режиме.');
+            }
+        });
+    </script>
+    
+    <style>
+        :root {
+            --bg-color: #0a2e1f;
+            --card-bg: #0d3b2a;
+            --text-color: #f0f0f0;
+            --primary-red: #e63946;
+            --primary-green: #2a9d8f;
+            --accent-gold: #e9c46a;
+            --accent-light: #f4a261;
+            --border-color: #1b5e3e;
+            --shadow: 0 8px 25px rgba(0, 20, 10, 0.3);
+            --radius: 16px;
+            --holiday-red: #d62828;
+            --holiday-green: #2a9d8f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a2e1f 0%, #0d3b2a 50%, #1b5e3e 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(233, 196, 106, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 80% 20%, rgba(42, 157, 143, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 40% 40%, rgba(230, 57, 70, 0.05) 0%, transparent 20%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .garland {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .garland-line {
+            position: absolute;
+            top: 10px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(233, 196, 106, 0.3);
+        }
+
+        .garland-light {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            top: 4px;
+            animation: garlandBlink 2s infinite;
+        }
+
+        .garland-light:nth-child(1) { left: 5%; animation-delay: 0s; background-color: var(--primary-red); }
+        .garland-light:nth-child(2) { left: 15%; animation-delay: 0.2s; background-color: var(--primary-green); }
+        .garland-light:nth-child(3) { left: 25%; animation-delay: 0.4s; background-color: var(--accent-gold); }
+        .garland-light:nth-child(4) { left: 35%; animation-delay: 0.6s; background-color: var(--primary-red); }
+        .garland-light:nth-child(5) { left: 45%; animation-delay: 0.8s; background-color: var(--primary-green); }
+        .garland-light:nth-child(6) { left: 55%; animation-delay: 1.0s; background-color: var(--accent-gold); }
+        .garland-light:nth-child(7) { left: 65%; animation-delay: 1.2s; background-color: var(--primary-red); }
+        .garland-light:nth-child(8) { left: 75%; animation-delay: 1.4s; background-color: var(--primary-green); }
+        .garland-light:nth-child(9) { left: 85%; animation-delay: 1.6s; background-color: var(--accent-gold); }
+        .garland-light:nth-child(10) { left: 95%; animation-delay: 1.8s; background-color: var(--primary-red); }
+
+        @keyframes garlandBlink {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.1); box-shadow: 0 0 15px currentColor; }
+        }
+
+        .santa-hat {
+            position: fixed;
+            top: -10px;
+            right: 30px;
+            width: 80px;
+            height: 90px;
+            z-index: 99;
+            transform: rotate(15deg);
+            transition: transform 0.5s ease;
+        }
+
+        .santa-hat:hover {
+            transform: rotate(25deg) scale(1.1);
+        }
+
+        .hat-base {
+            position: absolute;
+            width: 100%;
+            height: 70px;
+            background-color: var(--primary-red);
+            border-radius: 40px 40px 0 0;
+            top: 0;
+            left: 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .hat-ball {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: white;
+            border-radius: 50%;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        .hat-fur {
+            position: absolute;
+            width: 100%;
+            height: 25px;
+            background-color: white;
+            bottom: 0;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 0 30px;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), var(--primary-green), var(--accent-gold), transparent);
+            border-radius: 2px;
+        }
+
+        .rat-holder {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .rat-icon {
+            font-size: 4rem;
+            color: var(--accent-gold);
+            filter: drop-shadow(0 5px 15px rgba(233, 196, 106, 0.5));
+            animation: floatRat 6s ease-in-out infinite;
+        }
+
+        @keyframes floatRat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        .rat-holder::before, .rat-holder::after {
+            content: "🐭";
+            position: absolute;
+            font-size: 2rem;
+            top: 50%;
+            animation: bounce 2s infinite;
+        }
+
+        .rat-holder::before {
+            left: -50px;
+            animation-delay: 0.2s;
+        }
+
+        .rat-holder::after {
+            right: -50px;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.1); }
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--accent-gold), var(--primary-green), var(--accent-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+            color: #d0f0e4;
+        }
+
+        .nominations-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .nomination {
+            background: linear-gradient(145deg, rgba(13, 59, 42, 0.9), rgba(11, 50, 35, 0.9));
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(42, 157, 143, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nomination::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-red), var(--accent-gold));
+        }
+
+        .nomination:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 30, 15, 0.4);
+            border-color: rgba(233, 196, 106, 0.6);
+        }
+
+        .nomination-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(42, 157, 143, 0.3);
+        }
+
+        .nomination-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary-red), var(--accent-light));
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 10px rgba(230, 57, 70, 0.3);
+            border: 2px solid var(--accent-gold);
+        }
+
+        .nomination h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #fff, var(--accent-gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nominees {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .nominee {
+            padding: 18px 15px;
+            border: 2px solid rgba(42, 157, 143, 0.4);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .nominee::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(233, 196, 106, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .nominee:hover::before {
+            left: 100%;
+        }
+
+        .nominee:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .nominee.selected {
+            border-color: var(--primary-red);
+            background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(42, 157, 143, 0.1));
+            box-shadow: 0 8px 20px rgba(230, 57, 70, 0.2);
+        }
+
+        .nominee.selected::after {
+            content: "✓";
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, var(--primary-red), #ff6b6b);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(230, 57, 70, 0.5);
+            z-index: 2;
+        }
+
+        .nominee-name {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: #f0f0f0;
+        }
+
+        .snowflakes-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .snowflake {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            filter: blur(0.5px);
+        }
+
+        .progress-container {
+            background: linear-gradient(145deg, rgba(13, 59, 42, 0.9), rgba(11, 50, 35, 0.9));
+            padding: 25px;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(42, 157, 143, 0.3);
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-green), var(--accent-gold), var(--primary-red));
+            width: 0%;
+            transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .vote-button-container {
+            position: sticky;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            z-index: 50;
+            margin-top: 30px;
+        }
+
+        .vote-button {
+            background: linear-gradient(135deg, var(--primary-red), #ff6b6b);
+            color: white;
+            border: none;
+            padding: 22px 50px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(230, 57, 70, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+
+        .vote-button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+        }
+
+        .vote-button:hover::before {
+            left: 100%;
+        }
+
+        .vote-button:disabled {
+            background: #5a7d6e;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .vote-button:not(:disabled):hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(230, 57, 70, 0.6);
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 30, 20, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #0d3b2a, #0a2e1f);
+            padding: 40px;
+            border-radius: var(--radius);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--accent-gold);
+            position: relative;
+            transform: translateY(30px) scale(0.9);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--accent-gold);
+        }
+
+        .modal p {
+            margin-bottom: 30px;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .modal-button {
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1.1rem;
+            min-width: 150px;
+        }
+
+        .modal-confirm {
+            background: linear-gradient(135deg, var(--primary-green), #34c9a6);
+            color: white;
+        }
+
+        .modal-cancel {
+            background: transparent;
+            color: var(--text-color);
+            border: 2px solid var(--border-color);
+        }
+
+        .modal-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .captcha-modal .modal-content {
+            max-width: 600px;
+            padding: 30px;
+        }
+
+        .captcha-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .captcha-instruction {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: #d0f0e4;
+            line-height: 1.6;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-gold);
+        }
+
+        .captcha-task {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(42, 157, 143, 0.1));
+            border-radius: 12px;
+            border: 2px solid rgba(233, 196, 106, 0.3);
+        }
+
+        .correct-ball-color {
+            font-weight: bold;
+            color: var(--accent-gold);
+            text-shadow: 0 0 10px rgba(233, 196, 106, 0.5);
+            font-size: 1.5rem;
+            padding: 5px 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            display: inline-block;
+            margin: 0 10px;
+        }
+
+        .tree-container {
+            position: relative;
+            height: 300px;
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .tree {
+            position: relative;
+            width: 200px;
+            height: 250px;
+        }
+
+        .tree-trunk {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 25px;
+            height: 40px;
+            background: linear-gradient(to bottom, #8B4513, #654321);
+            border-radius: 5px;
+            z-index: 1;
+        }
+
+        .tree-layer {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 50px solid transparent;
+            border-right: 50px solid transparent;
+            border-bottom: 70px solid #0d7a5f;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .tree-layer:nth-child(2) {
+            border-left-width: 70px;
+            border-right-width: 70px;
+            border-bottom-width: 90px;
+            border-bottom-color: #0b8a6a;
+            bottom: 110px;
+        }
+
+        .tree-layer:nth-child(3) {
+            border-left-width: 90px;
+            border-right-width: 90px;
+            border-bottom-width: 110px;
+            border-bottom-color: #0a9a75;
+            bottom: 200px;
+        }
+
+        .tree-decoration {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            box-shadow: 
+                inset 0 0 20px rgba(255, 255, 255, 0.3),
+                0 5px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .tree-decoration:hover {
+            transform: scale(1.2);
+            box-shadow: 
+                inset 0 0 25px rgba(255, 255, 255, 0.4),
+                0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .tree-decoration.selected {
+            transform: scale(1.3);
+            box-shadow: 
+                0 0 30px currentColor,
+                inset 0 0 25px rgba(255, 255, 255, 0.5),
+                0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 20;
+        }
+
+        .tree-decoration::after {
+            content: "";
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 15px;
+            background: linear-gradient(to bottom, var(--accent-gold), #8B4513);
+            border-radius: 2px;
+            z-index: -1;
+        }
+
+        .ball-red {
+            background: radial-gradient(circle at 30% 30%, #ff6b6b, #d62828);
+            color: #ffd8d8;
+        }
+
+        .ball-green {
+            background: radial-gradient(circle at 30% 30%, #7cfc9f, #2a9d8f);
+            color: #d4f7e2;
+        }
+
+        .ball-blue {
+            background: radial-gradient(circle at 30% 30%, #64b5f6, #1e88e5);
+            color: #c5e3ff;
+        }
+
+        .ball-gold {
+            background: radial-gradient(circle at 30% 30%, #ffd93d, #e9c46a);
+            color: #fff9e1;
+        }
+
+        .ball-silver {
+            background: radial-gradient(circle at 30% 30%, #e0e0e0, #b0b0b0);
+            color: #f5f5f5;
+        }
+
+        .ball-purple {
+            background: radial-gradient(circle at 30% 30%, #b388eb, #7b1fa2);
+            color: #e6d7f8;
+        }
+
+        .captcha-result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            display: none;
+        }
+
+        .captcha-success {
+            background: rgba(42, 157, 143, 0.2);
+            border: 2px solid var(--primary-green);
+            color: #a8f0e6;
+        }
+
+        .captcha-error {
+            background: rgba(230, 57, 70, 0.2);
+            border: 2px solid var(--primary-red);
+            color: #ffb8b8;
+        }
+
+        .captcha-hint {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 10px;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .tree-star {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            filter: drop-shadow(0 0 10px rgba(233, 196, 106, 0.7));
+            animation: starTwinkle 2s infinite alternate;
+            z-index: 5;
+        }
+
+        @keyframes starTwinkle {
+            0% { opacity: 0.7; transform: translateX(-50%) scale(1); }
+            100% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+        }
+
+        .success-modal .modal-content {
+            background: linear-gradient(145deg, #0d3b2a, #0a2e1f);
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            animation: celebrate 1.5s ease-in-out;
+        }
+
+        @keyframes celebrate {
+            0% { transform: scale(0.5) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(15deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .nominees {
+                grid-template-columns: 1fr;
+            }
+            
+            .rat-holder::before, .rat-holder::after {
+                display: none;
+            }
+            
+            .santa-hat {
+                width: 60px;
+                height: 70px;
+                right: 15px;
+            }
+            
+            .modal-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .modal-button {
+                width: 100%;
+            }
+            
+            .vote-button {
+                padding: 18px 35px;
+                font-size: 1.2rem;
+            }
+            
+            .tree-container {
+                height: 250px;
+            }
+            
+            .tree {
+                width: 180px;
+                height: 220px;
+            }
+            
+            .tree-decoration {
+                width: 25px;
+                height: 25px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .nomination {
+                padding: 20px;
+            }
+            
+            .nomination h2 {
+                font-size: 1.4rem;
+            }
+            
+            .captcha-modal .modal-content {
+                padding: 20px;
+            }
+            
+            .tree-container {
+                height: 220px;
+            }
+            
+            .tree {
+                width: 160px;
+                height: 200px;
+            }
+        }
+
+        .holiday-icon {
+            position: fixed;
+            font-size: 2rem;
+            z-index: 0;
+            opacity: 0.3;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="garland">
+        <div class="garland-line"></div>
+        <div class="garland-light"></div>
+        <div class="garland-light"></div>
+        <div class="garland-light"></div>
+        <div class="garland-light"></div>
+        <div class="garland-light"></div>
+        <div class="garland-light"></div>
+        <div class="garland-light"></div>
+        <div class="garland-light"></div>
+        <div class="garland-light"></div>
+        <div class="garland-light"></div>
+    </div>
+    
+    <div class="santa-hat">
+        <div class="hat-base"></div>
+        <div class="hat-fur"></div>
+        <div class="hat-ball"></div>
+    </div>
+    
+    <div class="snowflakes-container" id="snowflakes"></div>
+    
+    <div class="holiday-icon" style="top: 10%; left: 5%; animation-delay: 0s;">🎄</div>
+    <div class="holiday-icon" style="top: 15%; right: 10%; animation-delay: 1s;">🎁</div>
+    <div class="holiday-icon" style="bottom: 20%; left: 8%; animation-delay: 2s;">✨</div>
+    <div class="holiday-icon" style="bottom: 15%; right: 5%; animation-delay: 3s;">🕯️</div>
+    
+    <div class="container">
+        <header class="header">
+            <div class="rat-holder">
+                <div class="rat-icon">🐭</div>
+            </div>
+            <h1>Итоги года от крыс</h1>
+            <p>Крыса держит в лапках результаты вашего голосования! Выберите лучших в каждой номинации и определите победителей этого года.</p>
+        </header>
+        
+        <div class="nominations-container" id="nominationsContainer">
+            <!-- Номинации будут сгенерированы через JavaScript -->
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-text">
+                <span><strong>Прогресс голосования:</strong></span>
+                <span id="progressCount">0</span> из <span id="totalNominations">7</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+        
+        <div class="vote-button-container">
+            <button class="vote-button" id="voteButton" disabled>
+                <i class="fas fa-paper-plane"></i>
+                Отправить голос
+            </button>
+        </div>
+    </div>
+    
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h3>Подтвердите голосование</h3>
+            <p>Вы уверены, что хотите отправить свой голос? После подтверждения изменить выбор будет невозможно.</p>
+            <div class="modal-buttons">
+                <button class="modal-button modal-confirm" id="confirmVote">Подтвердить</button>
+                <button class="modal-button modal-cancel" id="cancelVote">Вернуться</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal captcha-modal" id="captchaModal">
+        <div class="modal-content">
+            <div class="captcha-title">
+                <i class="fas fa-tree"></i>
+                Новогодняя проверка
+            </div>
+            
+            <div class="captcha-instruction">
+                Выберите на ёлке новогодний шарик указанного цвета. Это помогает нам убедиться, что голосует человек, а не программа.
+            </div>
+            
+            <div class="captcha-task">
+                Найдите и выберите 
+                <span class="correct-ball-color" id="correctBallColor">красный</span>
+                шарик на ёлке:
+            </div>
+            
+            <div class="tree-container">
+                <div class="tree" id="christmasTree">
+                    <div class="tree-trunk"></div>
+                    <div class="tree-layer"></div>
+                    <div class="tree-layer"></div>
+                    <div class="tree-layer"></div>
+                    <div class="tree-star">⭐</div>
+                </div>
+            </div>
+            
+            <div class="captcha-result" id="captchaResult"></div>
+            
+            <div class="captcha-hint">
+                <i class="fas fa-lightbulb"></i> 
+                Нажмите на шарик, чтобы выбрать его
+            </div>
+            
+            <div class="modal-buttons" style="margin-top: 20px;">
+                <button class="modal-button modal-cancel" id="cancelCaptcha">Отмена</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal success-modal" id="successModal">
+        <div class="modal-content">
+            <div class="success-icon">🎉</div>
+            <h3>Голос принят!</h3>
+            <p>Ваш голос успешно сохранён и отправлен организаторам. Спасибо за участие в определении итогов года! С наступающим Новым годом! 🎄</p>
+            <button class="modal-button modal-confirm" id="closeSuccess">Закрыть</button>
+        </div>
+    </div>
+    
+    <script>
+        // Telegram Web App инициализация
+        const tg = window.Telegram?.WebApp;
+        
+        // Логирование информации о Telegram Web App
+        if (tg) {
+            console.log('=== Telegram Web App Information ===');
+            console.log('Version:', tg.version);
+            console.log('Platform:', tg.platform);
+            console.log('Color Scheme:', tg.colorScheme);
+            console.log('Theme Params:', tg.themeParams);
+            console.log('Init Data:', tg.initData);
+            console.log('Init Data Unsafe:', tg.initDataUnsafe);
+            console.log('==============================');
+        } else {
+            console.warn('Telegram Web App не обнаружен. Работаем в режиме демо.');
+        }
+        
+        // Данные номинаций
+        const nominationsData = [
+            {
+                id: 1,
+                title: "Темная лошадка года",
+                nominees: ["Tunda Vitaliy", "G&N", "Nervxus", "Sviridov", "Khlopyev"]
+            },
+            {
+                id: 2,
+                title: "Событие года",
+                nominees: ["Save Your Head", "BV.S94", "Новогодние Шарики от Паштета", "Thumb do", "Holiness"]
+            },
+            {
+                id: 3,
+                title: "Медиа дизайнер года",
+                nominees: ["Danil Cosmi", "Mika Holy", "Domoraider", "Qwatow", "Surkov.94", "Kaydee"]
+            },
+            {
+                id: 4,
+                title: "Открытие года",
+                nominees: ["Dimko", "Reck", "Khlopyev", "Sviridov", "Earth", "Afonichev"]
+            },
+            {
+                id: 5,
+                title: "Проект года",
+                nominees: ["Проект 'Северное сияние'", "Кампания 'Зимний ветер'", "Инициатива 'Снежинка'", "Акция 'Новогоднее чудо'"]
+            },
+            {
+                id: 6,
+                title: "Коллаборация года",
+                nominees: ["Крысы & Кошки", "Снеговики & Ёлки", "Звёзды & Луна", "Подарки & Сюрпризы"]
+            },
+            {
+                id: 7,
+                title: "Прорыв года",
+                nominees: ["Новичок-гений", "Тихая гавань", "Буря эмоций", "Скачок в развитии", "Озарение"]
+            }
+        ];
+
+        // Данные для капчи (новогодние шарики)
+        const ballColors = [
+            { id: 'red', name: 'красный', class: 'ball-red', emoji: '🔴' },
+            { id: 'green', name: 'зеленый', class: 'ball-green', emoji: '🟢' },
+            { id: 'blue', name: 'синий', class: 'ball-blue', emoji: '🔵' },
+            { id: 'gold', name: 'золотой', class: 'ball-gold', emoji: '🟡' },
+            { id: 'silver', name: 'серебряный', class: 'ball-silver', emoji: '⚪' },
+            { id: 'purple', name: 'фиолетовый', class: 'ball-purple', emoji: '🟣' }
+        ];
+
+        // Состояние приложения
+        const appState = {
+            votes: {},
+            userId: null,
+            totalNominations: nominationsData.length,
+            captchaPassed: false,
+            selectedBall: null,
+            correctBallColor: null
+        };
+        
+        // DOM элементы
+        const nominationsContainer = document.getElementById('nominationsContainer');
+        const voteButton = document.getElementById('voteButton');
+        const modal = document.getElementById('modal');
+        const successModal = document.getElementById('successModal');
+        const captchaModal = document.getElementById('captchaModal');
+        const confirmVoteButton = document.getElementById('confirmVote');
+        const cancelVoteButton = document.getElementById('cancelVote');
+        const cancelCaptchaButton = document.getElementById('cancelCaptcha');
+        const closeSuccessButton = document.getElementById('closeSuccess');
+        const progressCount = document.getElementById('progressCount');
+        const progressFill = document.getElementById('progressFill');
+        const totalNominationsEl = document.getElementById('totalNominations');
+        const correctBallColorEl = document.getElementById('correctBallColor');
+        const captchaResult = document.getElementById('captchaResult');
+        const christmasTree = document.getElementById('christmasTree');
+
+        // Инициализация приложения
+        document.addEventListener('DOMContentLoaded', () => {
+            initApp();
+        });
+
+        // Инициализация приложения
+        function initApp() {
+            // Настройка Telegram Web App
+            if (tg) {
+                tg.expand(); // Растягиваем приложение на весь экран
+                tg.enableClosingConfirmation(); // Запрашиваем подтверждение при закрытии
+                tg.BackButton.hide(); // Скрываем кнопку "Назад"
+                
+                // Получаем данные пользователя
+                appState.userId = tg.initDataUnsafe?.user?.id || generateUserId();
+                
+                // Устанавливаем цвет фона Telegram
+                tg.setBackgroundColor('#0a2e1f');
+                
+                // Подписываемся на события
+                tg.onEvent('themeChanged', () => {
+                    console.log('Тема изменена:', tg.colorScheme);
+                    updateTheme();
+                });
+                
+                tg.onEvent('viewportChanged', () => {
+                    console.log('Viewport изменен');
+                });
+                
+                // Устанавливаем тему приложения
+                updateTheme();
+                
+                console.log('Telegram Web App инициализирован для пользователя:', appState.userId);
+            } else {
+                // Генерация ID для тестирования вне Telegram
+                appState.userId = generateUserId();
+                console.log('Демо-режим. User ID:', appState.userId);
+            }
+            
+            // Загрузка сохраненных голосов
+            loadVotes();
+            
+            // Отображение номинаций
+            renderNominations();
+            
+            // Обновление прогресса
+            updateProgress();
+            
+            // Установка общего количества номинаций
+            totalNominationsEl.textContent = appState.totalNominations;
+            
+            // Инициализация снежинок
+            createSnowflakes();
+            
+            // Назначение обработчиков событий
+            voteButton.addEventListener('click', showModal);
+            confirmVoteButton.addEventListener('click', showCaptcha);
+            cancelVoteButton.addEventListener('click', hideModal);
+            cancelCaptchaButton.addEventListener('click', hideCaptcha);
+            closeSuccessButton.addEventListener('click', hideSuccessModal);
+            
+            // Проверяем, можно ли активировать кнопку голосования
+            checkVoteButton();
+        }
+
+        // Обновление темы в зависимости от настроек Telegram
+        function updateTheme() {
+            if (tg && tg.colorScheme === 'dark') {
+                document.documentElement.style.setProperty('--bg-color', '#0a2e1f');
+                document.documentElement.style.setProperty('--card-bg', '#0d3b2a');
+                document.documentElement.style.setProperty('--text-color', '#f0f0f0');
+            } else {
+                document.documentElement.style.setProperty('--bg-color', '#f8f9fa');
+                document.documentElement.style.setProperty('--card-bg', '#ffffff');
+                document.documentElement.style.setProperty('--text-color', '#2c3e50');
+            }
+        }
+
+        // Инициализация капчи
+        function initCaptcha() {
+            // Выбираем случайный цвет для правильного шарика
+            const randomIndex = Math.floor(Math.random() * ballColors.length);
+            appState.correctBallColor = ballColors[randomIndex];
+            
+            // Устанавливаем текст задания
+            correctBallColorEl.textContent = appState.correctBallColor.name;
+            correctBallColorEl.style.color = appState.correctBallColor.id === 'gold' ? '#e9c46a' : 
+                                           appState.correctBallColor.id === 'silver' ? '#b0b0b0' : 
+                                           appState.correctBallColor.id;
+            
+            // Очищаем ёлку от предыдущих шариков
+            const existingBalls = christmasTree.querySelectorAll('.tree-decoration');
+            existingBalls.forEach(ball => ball.remove());
+            
+            // Создаем массив из 6 шариков (включая правильный)
+            const ballsToShow = [...ballColors];
+            
+            // Перемешиваем шарики
+            shuffleArray(ballsToShow);
+            
+            // Позиции для шариков на ёлке (координаты относительно ёлки)
+            const ballPositions = [
+                { top: '15%', left: '45%' },   // Верхний ярус
+                { top: '25%', left: '30%' },
+                { top: '25%', left: '60%' },
+                { top: '45%', left: '20%' },   // Средний ярус
+                { top: '45%', left: '50%' },
+                { top: '45%', left: '80%' },
+                { top: '65%', left: '10%' },   // Нижний ярус
+                { top: '65%', left: '35%' },
+                { top: '65%', left: '65%' },
+                { top: '65%', left: '90%' }
+            ];
+            
+            // Берем только 6 позиций из всех возможных
+            const selectedPositions = ballPositions.slice(0, 6);
+            shuffleArray(selectedPositions);
+            
+            // Создаем и добавляем шарики на ёлку
+            ballsToShow.forEach((ballColor, index) => {
+                if (index < selectedPositions.length) {
+                    const ballElement = document.createElement('div');
+                    ballElement.className = `tree-decoration ${ballColor.class}`;
+                    ballElement.dataset.color = ballColor.id;
+                    ballElement.dataset.name = ballColor.name;
+                    ballElement.title = ballColor.name;
+                    
+                    // Позиционируем шарик
+                    ballElement.style.position = 'absolute';
+                    ballElement.style.top = selectedPositions[index].top;
+                    ballElement.style.left = selectedPositions[index].left;
+                    
+                    // Добавляем иконку в шарик (эмодзи)
+                    ballElement.innerHTML = ballColor.emoji;
+                    
+                    // Обработчик клика на шарик
+                    ballElement.addEventListener('click', () => selectBall(ballElement, ballColor.id));
+                    
+                    christmasTree.appendChild(ballElement);
+                }
+            });
+            
+            // Сбрасываем состояние капчи
+            appState.selectedBall = null;
+            appState.captchaPassed = false;
+            captchaResult.style.display = 'none';
+            captchaResult.className = 'captcha-result';
+        }
+
+        // Выбор шарика в капче
+        function selectBall(ballElement, colorId) {
+            // Сбрасываем выбранное состояние у всех шариков
+            document.querySelectorAll('.tree-decoration').forEach(ball => {
+                ball.classList.remove('selected');
+            });
+            
+            // Устанавливаем выбранное состояние для кликнутого шарика
+            ballElement.classList.add('selected');
+            appState.selectedBall = colorId;
+            
+            // Проверяем, правильный ли шарик выбран
+            const isCorrect = colorId === appState.correctBallColor.id;
+            
+            // Показываем результат
+            captchaResult.style.display = 'block';
+            captchaResult.textContent = isCorrect 
+                ? `✅ Верно! Вы выбрали ${appState.correctBallColor.name} новогодний шарик.`
+                : `❌ Неверно! Вы выбрали шарик другого цвета. Попробуйте еще раз.`;
+            
+            captchaResult.className = isCorrect ? 'captcha-result captcha-success' : 'captcha-result captcha-error';
+            
+            // Если выбор правильный, отмечаем капчу как пройденную
+            appState.captchaPassed = isCorrect;
+            
+            // Если капча пройдена, через 1.5 секунды отправляем голос
+            if (isCorrect) {
+                setTimeout(() => {
+                    hideCaptcha();
+                    submitVote();
+                }, 1500);
+            }
+        }
+
+        // Рендер номинаций
+        function renderNominations() {
+            nominationsContainer.innerHTML = '';
+            
+            nominationsData.forEach(nomination => {
+                const nominationElement = document.createElement('div');
+                nominationElement.className = 'nomination';
+                nominationElement.dataset.id = nomination.id;
+                
+                // Выбранный номинант для этой номинации
+                const selectedNominee = appState.votes[nomination.id];
+                
+                nominationElement.innerHTML = `
+                    <div class="nomination-title">
+                        <div class="nomination-number">${nomination.id}</div>
+                        <h2>${nomination.title}</h2>
+                    </div>
+                    <div class="nominees">
+                        ${nomination.nominees.map(nominee => `
+                            <div class="nominee ${selectedNominee === nominee ? 'selected' : ''}" data-nominee="${nominee}">
+                                <div class="nominee-name">${nominee}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                // Добавляем обработчики выбора номинантов
+                const nomineeElements = nominationElement.querySelectorAll('.nominee');
+                nomineeElements.forEach(el => {
+                    el.addEventListener('click', () => selectNominee(nomination.id, el.dataset.nominee));
+                });
+                
+                nominationsContainer.appendChild(nominationElement);
+            });
+        }
+
+        // Выбор номинанта
+        function selectNominee(nominationId, nominee) {
+            // Сохраняем выбор
+            appState.votes[nominationId] = nominee;
+            
+            // Обновляем отображение для текущей номинации
+            const nominationElement = document.querySelector(`.nomination[data-id="${nominationId}"]`);
+            const nomineeElements = nominationElement.querySelectorAll('.nominee');
+            
+            // Снимаем выделение со всех номинантов в этой номинации
+            nomineeElements.forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            // Выделяем выбранного номинанта
+            const selectedElement = nominationElement.querySelector(`.nominee[data-nominee="${nominee}"]`);
+            selectedElement.classList.add('selected');
+            
+            // Анимация выбора
+            selectedElement.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                selectedElement.style.transform = '';
+            }, 300);
+            
+            // Сохраняем в localStorage
+            saveVotes();
+            
+            // Обновляем прогресс
+            updateProgress();
+            
+            // Проверяем, можно ли активировать кнопку голосования
+            checkVoteButton();
+        }
+
+        // Обновление прогресса голосования
+        function updateProgress() {
+            const votedCount = Object.keys(appState.votes).length;
+            const progressPercentage = (votedCount / appState.totalNominations) * 100;
+            
+            progressCount.textContent = votedCount;
+            progressFill.style.width = `${progressPercentage}%`;
+            
+            // Анимация заполнения
+            progressFill.style.transition = 'width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1)';
+        }
+
+        // Проверка возможности голосования
+        function checkVoteButton() {
+            const votedCount = Object.keys(appState.votes).length;
+            const allNominationsVoted = votedCount === appState.totalNominations;
+            
+            // Кнопка активна только если все номинации заполнены
+            voteButton.disabled = !allNominationsVoted;
+            
+            // Анимация кнопки при готовности
+            if (!voteButton.disabled) {
+                voteButton.style.animation = 'pulse 2s infinite';
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes pulse {
+                        0% { box-shadow: 0 10px 25px rgba(230, 57, 70, 0.4); }
+                        50% { box-shadow: 0 10px 30px rgba(230, 57, 70, 0.7); }
+                        100% { box-shadow: 0 10px 25px rgba(230, 57, 70, 0.4); }
+                    }
+                `;
+                document.head.appendChild(style);
+            } else {
+                voteButton.style.animation = '';
+            }
+        }
+
+        // Показ модального окна подтверждения
+        function showModal() {
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Скрытие модального окна подтверждения
+        function hideModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Показ окна капчи
+        function showCaptcha() {
+            hideModal();
+            initCaptcha();
+            captchaModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Скрытие окна капчи
+        function hideCaptcha() {
+            captchaModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Показ окна успеха
+        function showSuccessModal() {
+            successModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Скрытие окна успеха
+        function hideSuccessModal() {
+            successModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            
+            // Если в Telegram, закрываем приложение
+            if (tg) {
+                setTimeout(() => {
+                    tg.close();
+                }, 500);
+            }
+        }
+
+        // Отправка голоса
+        async function submitVote() {
+            // Подготовка данных для отправки
+            const voteData = {
+                userId: appState.userId,
+                votes: appState.votes,
+                timestamp: new Date().toISOString(),
+                captchaPassed: appState.captchaPassed,
+                deviceInfo: navigator.userAgent,
+                theme: 'new-year-rats',
+                telegramData: tg ? {
+                    userId: tg.initDataUnsafe?.user?.id,
+                    username: tg.initDataUnsafe?.user?.username,
+                    firstName: tg.initDataUnsafe?.user?.first_name,
+                    lastName: tg.initDataUnsafe?.user?.last_name
+                } : null
+            };
+            
+            console.log('Данные для отправки:', voteData);
+            
+            // Показываем анимацию загрузки
+            voteButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Отправка...';
+            voteButton.disabled = true;
+            
+            try {
+                // В реальном приложении здесь должен быть запрос к вашему серверу
+                // Пример отправки на сервер:
+                // const response = await fetch('https://ваш-сервер.com/api/save-vote', {
+                //     method: 'POST',
+                //     headers: {
+                //         'Content-Type': 'application/json',
+                //     },
+                //     body: JSON.stringify(voteData)
+                // });
+                
+                // Для демонстрации имитируем задержку сети
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                // Сохраняем в localStorage как отправленные
+                localStorage.setItem('newYearVotesSubmitted', JSON.stringify(voteData));
+                localStorage.setItem('votesSubmitted', 'true');
+                
+                // Показываем сообщение об успехе
+                showSuccessModal();
+                
+                // Отправляем данные в Telegram, если есть
+                if (tg && tg.sendData) {
+                    try {
+                        tg.sendData(JSON.stringify(voteData));
+                        console.log('Данные отправлены в Telegram');
+                    } catch (error) {
+                        console.error('Ошибка отправки данных в Telegram:', error);
+                    }
+                }
+                
+            } catch (error) {
+                console.error('Ошибка отправки:', error);
+                alert('Произошла ошибка при отправке голоса. Пожалуйста, попробуйте еще раз.');
+                voteButton.innerHTML = '<i class="fas fa-paper-plane"></i> Отправить голос';
+                checkVoteButton();
+            }
+        }
+
+        // Генерация ID пользователя
+        function generateUserId() {
+            return 'user_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now().toString(36);
+        }
+
+        // Сохранение голосов в localStorage
+        function saveVotes() {
+            localStorage.setItem('newYearVotes', JSON.stringify(appState.votes));
+        }
+
+        // Загрузка голосов из localStorage
+        function loadVotes() {
+            const savedVotes = localStorage.getItem('newYearVotes');
+            if (savedVotes) {
+                appState.votes = JSON.parse(savedVotes);
+            }
+        }
+
+        // Создание снежинок
+        function createSnowflakes() {
+            const snowflakesContainer = document.getElementById('snowflakes');
+            const snowflakeCount = 50;
+            
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                
+                // Случайные параметры снежинки
+                const size = Math.random() * 6 + 2;
+                const startX = Math.random() * 100;
+                const duration = Math.random() * 15 + 10;
+                const delay = Math.random() * 10;
+                const opacity = Math.random() * 0.7 + 0.3;
+                const blur = Math.random() * 2;
+                
+                snowflake.style.width = `${size}px`;
+                snowflake.style.height = `${size}px`;
+                snowflake.style.left = `${startX}vw`;
+                snowflake.style.opacity = opacity;
+                snowflake.style.filter = `blur(${blur}px)`;
+                snowflake.style.animation = `fall ${duration}s linear ${delay}s infinite`;
+                
+                // Создаем CSS анимацию падения снежинок
+                if (!document.querySelector('#snowfall-animation')) {
+                    const style = document.createElement('style');
+                    style.id = 'snowfall-animation';
+                    style.textContent = `
+                        @keyframes fall {
+                            0% {
+                                transform: translateY(-100px) rotate(0deg);
+                            }
+                            100% {
+                                transform: translateY(100vh) rotate(360deg);
+                            }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+                
+                snowflakesContainer.appendChild(snowflake);
+            }
+        }
+
+        // Функция для перемешивания массива
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+    </script>
+</body>
+</html>
